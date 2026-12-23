@@ -241,6 +241,10 @@ def uiq(
     org_img = org_img.astype(np.float32)
     pred_img = pred_img.astype(np.float32)
 
+    if org_img.ndim == 2:
+        org_img = np.expand_dims(org_img, axis=-1)
+        pred_img = np.expand_dims(pred_img, axis=-1)
+
     q_all = []
     for (x, y, window_org), (x, y, window_pred) in zip(
         sliding_window(
@@ -253,10 +257,6 @@ def uiq(
         # if the window does not meet our desired window size, ignore it
         if window_org.shape[0] != window_size or window_org.shape[1] != window_size:
             continue
-        
-        # if image is a gray image - add empty 3rd dimension for the .shape[2] to exist
-        if org_img.ndim == 2:
-            org_img = np.expand_dims(org_img, axis=-1)
 
         org_band = window_org.transpose(2, 0, 1).reshape(-1, window_size ** 2)
         pred_band = window_pred.transpose(2, 0, 1).reshape(-1, window_size ** 2)

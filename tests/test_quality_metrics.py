@@ -40,6 +40,16 @@ def test_ssim(test_array1, test_array2):
     assert_almost_equal(ssim, 0.6543283753736631)
 
 
+def test_uiq_grayscale():
+    image = np.arange(64, dtype=np.float32).reshape(8, 8)
+    prediction = image + 3
+    assert_almost_equal(quality_metrics.uiq(image, image), 1.0)
+    assert_almost_equal(
+        quality_metrics.uiq(image, prediction),
+        quality_metrics.uiq(image[..., None], prediction[..., None]),
+    )
+
+
 def test_uiq(test_array1, test_array2):
     uiq = quality_metrics.uiq(test_array1, test_array2)
     assert_almost_equal(uiq, 0.4606513484076305)
